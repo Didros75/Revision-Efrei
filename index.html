@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyStudies</title>
+<meta name="theme-color" content="#22262d">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyStudies">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="appli">
+<div id="page">
+    <header id="haut">
+      <button id="retour" class="icone" aria-label="Retour" hidden>‹</button>
+      <a id="accueil" href="#/" title="Retour au menu">MyStudies</a>
+      <h1 id="titre">MyStudies</h1>
+      <a id="livre" class="icone" href="#/cours" aria-label="Mes cours" title="Mes cours, par matière"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6"/></svg></a>
+      <button id="installer" class="icone" hidden>Installer</button>
+      <button id="ajouter" class="icone" aria-label="Ajouter un document" title="Ajouter un document" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <a id="claude" class="icone" hidden aria-label="Demander à Claude" title="Demander à Claude sur ce cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></svg></a>
+      <a class="icone" href="#/chercher" aria-label="Chercher" title="Chercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4-4"/></svg></a>
+      <a class="icone" href="#/reglages" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>
+    </header>
+    <main id="vue" aria-live="polite"></main>
+</div>
+</div>
+<nav id="bas" aria-label="Navigation"><a href="#/" data-bas="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</a><a href="#/cours" data-bas="cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6"/></svg>Mes cours</a><a href="#/" data-bas="entrainements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Entraînements</a><a href="#" data-bas="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></svg>Claude</a></nav>
+<aside id="panneau-claude" aria-label="Claude" hidden>
+  <div class="pc-tete"><strong>Claude</strong><select id="pc-matiere" aria-label="Matière"></select><button class="icone" id="pc-fermer" aria-label="Fermer">✕</button></div>
+  <div class="pc-barre"><select id="pc-conv" aria-label="Conversation"></select></div>
+  <details class="pc-perimetre"><summary id="pc-resume">Chapitres</summary><div id="pc-chapitres"></div></details>
+  <div id="pc-messages" aria-live="polite"></div>
+  <div id="pc-action" hidden></div>
+  <form id="pc-form"><textarea id="pc-texte" rows="3" placeholder="Pose ta question sur le cours…"></textarea>
+    <div class="pc-envoi"><span id="pc-info" class="meta"></span><button class="bouton" id="pc-envoyer">Envoyer</button></div></form>
+</aside>
+<dialog id="fenetre-ajout"><h2>Ajouter à cette matière</h2><div id="ajout-corps"></div><div class="boutons"><button class="bouton second" id="ajout-fermer">Fermer</button></div></dialog>
+<script src="data.js" onerror="this.remove()"></script>
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/mermaid.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
